@@ -3,7 +3,7 @@ import React from 'react';
 const page = () => {
     return (
         <div>
-            this is the sign-out page
+            this is the sign-up page
         </div>
     );
 };
