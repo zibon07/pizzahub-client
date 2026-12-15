@@ -7,3 +7,7 @@
     --color-basil: #3f6b3a;
     --color-cheese: #f4b942;
   }
+
+  @theme inline {
+    --font-display: var(--font-bricolage), sans-serif;
+  }
