@@ -1,11 +1,12 @@
-import React from 'react';
+import MenuBrowser from "@/components/MenuBrowser";
 
-const page = () => {
+export default async function MenuPage({ searchParams }) {
+    const { category = "" } = await searchParams;
+
     return (
-        <div>
-            this is the browse page
-        </div>
+        <section className="mx-auto max-w-6xl px-4 py-12">
+            <h1 className="mb-8 font-display text-4xl font-extrabold text-crust">Browse Menu</h1>
+            <MenuBrowser initialCategory={category} />
+        </section>
     );
-};
-
-export default page;
+}
