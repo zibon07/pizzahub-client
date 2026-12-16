@@ -8,7 +8,7 @@ export default function ImageGallery({ images, alt }) {
 
     return (
         <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-white shadow-sm">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white">
                 <Image src={images[active]} alt={alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             {images.length > 1 && (
@@ -18,7 +18,8 @@ export default function ImageGallery({ images, alt }) {
                             key={src}
                             onClick={() => setActive(i)}
                             aria-label={`Show image ${i + 1}`}
-                            className={`relative h-16 w-20 overflow-hidden rounded-xl border-2 transition ${i === active ? "border-tomato" : "border-transparent opacity-70 hover:opacity-100"}`}
+                            className={`relative h-16 w-20 overflow-hidden rounded-lg border-2 transition ${i === active ? "border-tomato" : "border-transparent opacity-70 hover:opacity-100"
+                                }`}
                         >
                             <Image src={src} alt="" fill sizes="80px" className="object-cover" />
                         </button>
