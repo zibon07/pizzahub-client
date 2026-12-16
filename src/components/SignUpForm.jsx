@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { toast } from "sonner";
+import AuthShell from "./AuthShell";
+
+const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
+const roles = [
+    { value: "customer", title: "Customer", text: "I want to order pizza" },
+    { value: "vendor", title: "Vendor", text: "I own a restaurant" },
+];
+
+// TODO: you write this (min 6 chars, one uppercase, one lowercase)
+function validatePassword(password) {
+    return null; // return an error message string, or null if valid
+}
+
+export default function SignUpForm() {
+    const [form, setForm] = useState({ name: "", email: "", password: "", role: "customer" });
+    const [image, setImage] = useState(null);
+    const [preview, setPreview] = useState(null);
+
+    const update = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+    const handleImage = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) return toast.error("Please choose an image file");
+        if (file.size > 2 * 1024 * 1024) return toast.error("Image must be under 2MB");
+
+        if (preview) URL.revokeObjectURL(preview);
+        setImage(file);
+        setPreview(URL.createObjectURL(file));
+    };
+
+    const removeImage = () => {
+        URL.revokeObjectURL(preview);
+        setImage(null);
+        setPreview(null);
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const error = validatePassword(form.password);
+        if (error) return toast.error(error);
+        // TODO (auth step): upload `image` to ImgBB if present, then call Better Auth
+        toast.info("Sign up will work after we connect auth");
+    };
+
+    return (
+        <AuthShell title="Join PizzaHub" subtitle="Create your account in a minute.">
+            <form onSubmit={handleSubmit} className="space-y-4">
+                <input className={field} placeholder="Full name" value={form.name} onChange={update("name")} required />
+                <input className={field} type="email" placeholder="Email" value={form.email} onChange={update("email")} required />
+                <input className={field} type="password" placeholder="Password" value={form.password} onChange={update("password")} required />
+
+                <div>
+                    <label className="mb-2 block text-xs font-semibold text-crust/60">Profile image (optional)</label>
+                    <div className="flex items-center gap-4">
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-crust/20 bg-cream">
+                            {preview ? (
+                                <img src={preview} alt="Profile preview" className="h-full w-full object-cover" />
+                            ) : (
+                                <span className="text-xs text-crust/40">None</span>
+                            )}
+                        </div>
+                        <div className="flex flex-col gap-1">
+                            <input
+                                key={preview ?? "empty"}
+                                type="file"
+                                accept="image/*"
+                                onChange={handleImage}
+                                className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-tomato/10 file:px-4 file:py-2 file:font-semibold file:text-tomato"
+                            />
+                            {preview && (
+                                <button type="button" onClick={removeImage} className="self-start text-xs font-semibold text-tomato hover:underline">
+                                    Remove
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                    {roles.map((r) => (
+                        <button
+                            type="button"
+                            key={r.value}
+                            onClick={() => setForm({ ...form, role: r.value })}
+                            className={`rounded-xl border-2 p-3 text-left transition ${form.role === r.value ? "border-tomato bg-tomato/5" : "border-crust/10"}`}
+                        >
+                            <p className="font-bold">{r.title}</p>
+                            <p className="text-xs text-crust/70">{r.text}</p>
+                        </button>
+                    ))}
+                </div>
+
+                <button className="w-full rounded-full bg-tomato py-3 font-semibold text-cream transition hover:bg-crust">Create Account</button>
+            </form>
+
+            <button type="button" onClick={() => toast.info("Google login comes later")} className="mt-4 w-full rounded-full border border-crust/20 py-3 text-sm font-semibold transition hover:border-tomato">
+                Sign up with Google
+            </button>
+            <p className="mt-6 text-center text-sm">
+                Already have an account? <Link href="/sign-in" className="font-semibold text-tomato">Sign in</Link>
+            </p>
+        </AuthShell>
+    );
+}
