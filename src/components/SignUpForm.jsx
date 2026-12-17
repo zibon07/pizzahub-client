@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import AuthShell from "./AuthShell";
+import { authClient } from "@/lib/auth-client";
+import PasswordInput from "./PasswordInput";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
 const roles = [
@@ -17,9 +20,11 @@ function validatePassword(password) {
 }
 
 export default function SignUpForm() {
+    const router = useRouter();
     const [form, setForm] = useState({ name: "", email: "", password: "", role: "customer" });
     const [image, setImage] = useState(null);
     const [preview, setPreview] = useState(null);
+    const [loading, setLoading] = useState(false);
 
     const update = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
@@ -40,12 +45,23 @@ export default function SignUpForm() {
         setPreview(null);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const error = validatePassword(form.password);
-        if (error) return toast.error(error);
-        // TODO (auth step): upload `image` to ImgBB if present, then call Better Auth
-        toast.info("Sign up will work after we connect auth");
+        const passwordError = validatePassword(form.password);
+        if (passwordError) return toast.error(passwordError);
+
+        // TODO (later): upload `image` to ImgBB and pass its URL as `image`
+        setLoading(true);
+        const { error } = await authClient.signUp.email({
+            name: form.name,
+            email: form.email,
+            password: form.password,
+        });
+        setLoading(false);
+
+        if (error) return toast.error(error.message);
+        toast.success("Account created!");
+        router.push("/");
     };
 
     return (
@@ -53,7 +69,7 @@ export default function SignUpForm() {
             <form onSubmit={handleSubmit} className="space-y-4">
                 <input className={field} placeholder="Full name" value={form.name} onChange={update("name")} required />
                 <input className={field} type="email" placeholder="Email" value={form.email} onChange={update("email")} required />
-                <input className={field} type="password" placeholder="Password" value={form.password} onChange={update("password")} required />
+                <PasswordInput value={form.password} onChange={update("password")} />
 
                 <div>
                     <label className="mb-2 block text-xs font-semibold text-crust/60">Profile image (optional)</label>
@@ -96,7 +112,12 @@ export default function SignUpForm() {
                     ))}
                 </div>
 
-                <button className="w-full rounded-full bg-tomato py-3 font-semibold text-cream transition hover:bg-crust">Create Account</button>
+                <button
+                    disabled={loading}
+                    className="w-full rounded-full bg-tomato py-3 font-semibold text-cream transition hover:bg-crust disabled:opacity-60"
+                >
+                    {loading ? "Creating..." : "Create Account"}
+                </button>
             </form>
 
             <button type="button" onClick={() => toast.info("Google login comes later")} className="mt-4 w-full rounded-full border border-crust/20 py-3 text-sm font-semibold transition hover:border-tomato">
