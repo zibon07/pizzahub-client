@@ -71,6 +71,10 @@ export default function SignUpForm() {
             setLoading(false);
         }
     };
+    const handleGoogle = async () => {
+        const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+        if (error) toast.error(error.message || "Google sign up failed");
+    };
 
     return (
         <AuthShell title="Join PizzaHub" subtitle="Create your account in a minute.">
@@ -128,7 +132,7 @@ export default function SignUpForm() {
                 </button>
             </form>
 
-            <button type="button" onClick={() => toast.info("Google login comes later")} className="mt-4 w-full rounded-full border border-crust/20 py-3 text-sm font-semibold transition hover:border-tomato">
+            <button type="button" onClick={handleGoogle} className="mt-4 w-full rounded-full border border-crust/20 py-3 text-sm font-semibold transition hover:border-tomato">
                 Sign up with Google
             </button>
             <p className="mt-6 text-center text-sm">

@@ -13,5 +13,9 @@
   }
 
   html {
-  scrollbar-gutter: stable;
-}
+    scrollbar-gutter: stable;
+  }
+
+  html {
+    overflow-y: scroll;
+  }
