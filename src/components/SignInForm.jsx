@@ -5,17 +5,26 @@ import { useState } from "react";
 import { toast } from "sonner";
 import AuthShell from "./AuthShell";
 import PasswordInput from "./PasswordInput";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
 
 export default function SignInForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO (auth step): call Better Auth here
-    toast.info("Sign in will work after we connect auth");
+    setLoading(true);
+    const { error } = await authClient.signIn.email({ email, password });
+    setLoading(false);
+
+    if (error) return toast.error(error.message);
+    toast.success("Welcome back!");
+    router.push("/");
   };
 
   return (

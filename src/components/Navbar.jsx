@@ -1,7 +1,10 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { toast } from "sonner";
+import UserMenu from "./UserMenu";
 
 const links = [
     { href: "/", label: "Home" },
@@ -24,10 +27,18 @@ function Logo() {
 
 export default function Navbar() {
     const pathname = usePathname();
-    const user = null; // fake until auth
+    const router = useRouter();
+    const { data: session, isPending } = authClient.useSession();
+    const user = session?.user;
 
     const isActive = (href) =>
         href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+    const handleLogout = async () => {
+        await authClient.signOut();
+        toast.success("Logged out");
+        router.push("/");
+    };
 
     return (
         <header className="sticky top-0 z-50 border-b border-crust/10 bg-cream/90 shadow-sm backdrop-blur">
@@ -43,8 +54,7 @@ export default function Navbar() {
                             key={href}
                             href={href}
                             aria-current={isActive(href) ? "page" : undefined}
-                            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${isActive(href) ? "bg-tomato/10 text-tomato" : "hover:text-tomato"
-                                }`}
+                            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${isActive(href) ? "bg-tomato/10 text-tomato" : "hover:text-tomato"}`}
                         >
                             {label}
                         </Link>
@@ -52,8 +62,10 @@ export default function Navbar() {
                 </div>
 
                 <div className="flex items-center justify-end gap-2 text-sm font-semibold">
-                    {user ? (
-                        <Link href="/dashboard">Dashboard</Link>
+                    {isPending ? (
+                        <div className="h-10 w-10 animate-pulse rounded-full bg-crust/10" />
+                    ) : user ? (
+                        <UserMenu user={user} onLogout={handleLogout} />
                     ) : (
                         <>
                             <Link href="/sign-in" className="px-3 py-2 hover:text-tomato">Sign In</Link>
