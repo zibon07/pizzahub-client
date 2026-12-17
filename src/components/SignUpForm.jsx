@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import AuthShell from "./AuthShell";
 import { authClient } from "@/lib/auth-client";
 import PasswordInput from "./PasswordInput";
+import { uploadImage } from "@/lib/imgbb";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
 const roles = [
@@ -50,18 +51,25 @@ export default function SignUpForm() {
         const passwordError = validatePassword(form.password);
         if (passwordError) return toast.error(passwordError);
 
-        // TODO (later): upload `image` to ImgBB and pass its URL as `image`
         setLoading(true);
-        const { error } = await authClient.signUp.email({
-            name: form.name,
-            email: form.email,
-            password: form.password,
-        });
-        setLoading(false);
+        try {
+            const imageUrl = image ? await uploadImage(image) : undefined;
 
-        if (error) return toast.error(error.message);
-        toast.success("Account created!");
-        router.push("/");
+            const { error } = await authClient.signUp.email({
+                name: form.name,
+                email: form.email,
+                password: form.password,
+                image: imageUrl,
+            });
+            if (error) return toast.error(error.message);
+
+            toast.success("Account created!");
+            router.push("/");
+        } catch (err) {
+            toast.error(err.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (

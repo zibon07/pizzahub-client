@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export default function UserMenu({ user, onLogout }) {
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
+    const role = user.role ?? "customer";
 
     useEffect(() => {
         const close = (e) => {
@@ -34,8 +35,9 @@ export default function UserMenu({ user, onLogout }) {
                     <div className="border-b border-crust/10 px-3 py-2">
                         <p className="truncate text-sm font-bold">{user.name}</p>
                         <p className="truncate text-xs text-crust/60">{user.email}</p>
+                        <span className="mt-2 inline-block rounded-full bg-basil/10 px-2 py-0.5 text-xs font-bold capitalize text-basil">{role}</span>
                     </div>
-                    <Link onClick={() => setOpen(false)} href="/dashboard" className="mt-1 block rounded-lg px-3 py-2 text-sm font-medium hover:bg-tomato/10">Dashboard</Link>
+                    <Link onClick={() => setOpen(false)} href={`/dashboard/${role}`} className="mt-1 block rounded-lg px-3 py-2 text-sm font-medium hover:bg-tomato/10">Dashboard</Link>
                     <Link onClick={() => setOpen(false)} href="/dashboard/profile" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-tomato/10">Profile Settings</Link>
                     <button onClick={onLogout} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-tomato hover:bg-tomato/10">Logout</button>
                 </div>

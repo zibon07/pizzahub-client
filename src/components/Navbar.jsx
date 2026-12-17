@@ -30,6 +30,9 @@ export default function Navbar() {
     const router = useRouter();
     const { data: session, isPending } = authClient.useSession();
     const user = session?.user;
+    const navLinks = user
+        ? [...links, { href: `/dashboard/${user.role ?? "customer"}`, label: "Dashboard" }]
+        : links;
 
     const isActive = (href) =>
         href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -49,7 +52,7 @@ export default function Navbar() {
                 </Link>
 
                 <div className="order-last col-span-2 flex justify-center gap-2 md:order-none md:col-span-1">
-                    {links.map(({ href, label }) => (
+                    {navLinks.map(({ href, label }) => (
                         <Link
                             key={href}
                             href={href}
