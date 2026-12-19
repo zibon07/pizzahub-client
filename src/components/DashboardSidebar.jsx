@@ -26,7 +26,7 @@ const menus = {
 export default function DashboardSidebar({ role }) {
     const pathname = usePathname();
     const links = [...(menus[role] ?? menus.customer), { href: "/dashboard/profile", label: "Profile Settings" }];
-
+ 
     return (
         <aside className="h-fit rounded-2xl border border-crust/10 bg-white p-3 md:sticky md:top-24">
             <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-crust/50 capitalize">{role}</p>
