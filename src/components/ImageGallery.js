@@ -3,8 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 
+
 export default function ImageGallery({ images, alt }) {
     const [active, setActive] = useState(0);
+    if (images.length === 0) return <div className="aspect-[4/3] rounded-2xl bg-crust/10" />;
 
     return (
         <div>

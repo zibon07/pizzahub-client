@@ -12,3 +12,11 @@ export async function getMenuItems(params = {}, options = {}) {
     if (!res.ok) throw new Error("Failed to load menu items");
     return res.json();
 }
+
+
+export async function getMenuItem(id) {
+    const res = await fetch(`${API_URL}/menu-items/${id}`, { cache: "no-store" });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error("Failed to load item");
+    return res.json();
+}

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageGallery from "@/components/ImageGallery";
-import { menuItems } from "@/data/MenuItems";
+import { getMenuItem } from "@/lib/api";
 
 export default async function ItemDetailsPage({ params }) {
   const { id } = await params;
-  const item = menuItems.find((i) => i._id === id);
+  const item = await getMenuItem(id);
 
-  if (!item || item.status !== "approved") notFound();
+  if (!item) notFound();
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
@@ -16,7 +16,7 @@ export default async function ItemDetailsPage({ params }) {
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
-        <ImageGallery images={item.images} alt={item.itemName} />
+        <ImageGallery images={item.images ?? []} alt={item.itemName} />
 
         <div className="lg:sticky lg:top-24 lg:self-start">
           <span className="rounded-full bg-basil/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-basil">
