@@ -12,22 +12,18 @@ export const auth = betterAuth({
         enabled: true,
         minPasswordLength: 6
     },
+    socialProviders: {
+        google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+        }
+    },
     user: {
         additionalFields: {
             role: { type: ["customer", "vendor", "admin"], defaultValue: "customer" },
             isBlocked: { type: "boolean", required: false, defaultValue: false, input: false },
         },
-        socialProviders: {
-            google: {
-                clientId: process.env.GOOGLE_CLIENT_ID,
-                clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-            },
-            // user: {
-            //     additionalFields: {
-            //         role: { type: "string", required: false, defaultValue: "customer" },
-            //         isBlocked: { type: "boolean", required: false, defaultValue: false, input: false },
-            //     },
-        },
+
         // databaseHooks: {
         //     user: {
         //         create: {
