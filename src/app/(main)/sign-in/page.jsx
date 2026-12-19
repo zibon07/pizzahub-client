@@ -1,10 +1,10 @@
-import SignInForm from '@/components/SignInForm';
-import React from 'react';
+import { Suspense } from "react";
+import SignInForm from "@/components/SignInForm";
 
-const page = () => {
+export default function SignInPage() {
     return (
-        <SignInForm />
+        <Suspense>
+            <SignInForm />
+        </Suspense>
     );
-};
-
-export default page;
+}

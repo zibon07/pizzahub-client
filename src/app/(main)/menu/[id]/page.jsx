@@ -2,13 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageGallery from "@/components/ImageGallery";
 import { getMenuItem } from "@/lib/api";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/session";
 
 export default async function ItemDetailsPage({ params }) {
   const { id } = await params;
+
+  const session = await getSession();
+  if (!session) redirect(`/sign-in?next=${encodeURIComponent(`/menu/${id}`)}`);
+  if (session.user.isBlocked) redirect("/blocked");
+  const role = session.user.role ?? "customer";
+
   const item = await getMenuItem(id);
-
   if (!item) notFound();
-
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
       <Link href="/menu" className="text-sm font-semibold text-tomato hover:underline">
@@ -37,9 +43,15 @@ export default async function ItemDetailsPage({ params }) {
             </div>
           </dl>
 
-          <button className="mt-8 w-full rounded-full bg-tomato py-3 font-semibold text-cream shadow-lg transition hover:bg-crust">
-            Order Now
-          </button>
+          {role === "customer" ? (
+            <button className="mt-8 w-full rounded-full bg-tomato py-3 font-semibold text-cream shadow-lg transition hover:bg-crust">
+              Order Now
+            </button>
+          ) : (
+            <p className="mt-8 rounded-xl bg-crust/5 p-4 text-sm text-crust/70">
+              Only customers can place orders. You&apos;re signed in as a {role}.
+            </p>
+          )}
         </div>
       </div>
     </section>

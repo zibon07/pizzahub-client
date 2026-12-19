@@ -7,11 +7,15 @@ import { toast } from "sonner";
 import AuthShell from "./AuthShell";
 import PasswordInput from "./PasswordInput";
 import { authClient } from "@/lib/auth-client";
+import { useSearchParams } from "next/navigation";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
+// only allow paths inside our own site
+const safeNext = (value) => (value && value.startsWith("/") && !value.startsWith("//") ? value : "/");
 
 export default function SignInForm() {
   const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,14 +26,14 @@ export default function SignInForm() {
     const { error } = await authClient.signIn.email({ email, password });
     setLoading(false);
 
-    if (error) {toast.error(error.message);}
-    
+    if (error) { toast.error(error.message); }
+
     toast.success("Welcome back!");
-    router.push("/");
+    router.push(next)
   };
 
   const handleGoogle = async () => {
-    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: next });
     if (error) toast.error(error.message || "Google sign in failed");
   };
 
