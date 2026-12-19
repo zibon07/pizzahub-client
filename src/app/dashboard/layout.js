@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }) {
 
     return (
         <>
-            <Navbar />
+      
             <div className="mx-auto grid min-h-[70vh] max-w-6xl gap-8 px-4 py-8 md:grid-cols-[220px_1fr]">
                 <DashboardSidebar role={session.user.role ?? "customer"} />
                 <main>{children}</main>
