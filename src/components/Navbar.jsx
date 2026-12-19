@@ -1,6 +1,6 @@
 "use client";
 
-import { authClient } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -28,7 +28,8 @@ function Logo() {
 export default function Navbar() {
     const pathname = usePathname();
     const router = useRouter();
-    const { data: session, isPending } = authClient.useSession();
+    // const { data: session, isPending } = authClient.useSession();
+    const { data: session, isPending } = useSession()
     const user = session?.user;
     const navLinks = user
         ? [...links, { href: `/dashboard/${user.role ?? "customer"}`, label: "Dashboard" }]

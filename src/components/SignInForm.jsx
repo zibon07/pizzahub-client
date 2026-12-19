@@ -22,7 +22,8 @@ export default function SignInForm() {
     const { error } = await authClient.signIn.email({ email, password });
     setLoading(false);
 
-    if (error) return toast.error(error.message);
+    if (error) {toast.error(error.message);}
+    
     toast.success("Welcome back!");
     router.push("/");
   };

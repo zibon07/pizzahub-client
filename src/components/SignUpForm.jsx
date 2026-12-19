@@ -17,6 +17,9 @@ const roles = [
 
 // TODO: you write this (min 6 chars, one uppercase, one lowercase)
 function validatePassword(password) {
+    if (password.length < 6) return "Password must be at least 6 characters long";
+    if (!/[A-Z]/.test(password)) return "Password must contain at least one uppercase letter";
+    if (!/[a-z]/.test(password)) return "Password must contain at least one lowercase letter";
     return null; // return an error message string, or null if valid
 }
 
@@ -60,6 +63,7 @@ export default function SignUpForm() {
                 email: form.email,
                 password: form.password,
                 image: imageUrl,
+                role: form.role
             });
             if (error) return toast.error(error.message);
 
