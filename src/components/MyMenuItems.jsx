@@ -112,6 +112,13 @@ export default function MyMenuItems({ user }) {
                     </div>
 
                     <div className="flex flex-wrap gap-2 sm:flex-col">
+                        <Link
+                            href={`/dashboard/vendor/my-items/${item._id}/edit`}
+                            className="rounded-full bg-crust px-5 py-2 text-center text-sm font-semibold text-cream transition hover:bg-tomato"
+                        >
+                            Edit
+                        </Link>
+
                         {(item.status === "approved" || item.status === "inactive") && (
                             <button
                                 disabled={busyId === item._id}

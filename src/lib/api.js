@@ -81,3 +81,34 @@ export async function deleteItem(id, vendorId) {
     const res = await fetch(`${API_URL}/menu-items/${id}?vendorId=${encodeURIComponent(vendorId)}`, { method: "DELETE" });
     if (!res.ok) throw new Error(await readError(res, "Failed to delete item"));
 }
+
+
+// Get a specific menu item for a specific vendor
+
+export async function getVendorItem(id, vendorId) {
+    const res = await fetch(`${API_URL}/vendor/menu-items/${id}?vendorId=${encodeURIComponent(vendorId)}`, { cache: "no-store" });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(await readError(res, "Failed to load item"));
+    return res.json();
+}
+
+// Create a new menu item for a specific vendor
+
+export async function createItem(payload) {
+    const res = await fetch(`${API_URL}/menu-items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(await readError(res, "Failed to add item"));
+}
+
+// Update an existing menu item for a specific vendor
+export async function updateItem(id, payload) {
+    const res = await fetch(`${API_URL}/menu-items/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(await readError(res, "Failed to update item"));
+}
