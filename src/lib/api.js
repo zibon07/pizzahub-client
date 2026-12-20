@@ -184,3 +184,13 @@ export async function setUserBlocked(id, blocked) {
   if (!res.ok) throw new Error(await readError(res, "Failed to update user"));
   return res.json();
 }
+
+
+
+// Get an overview of orders and users for admin dashboard
+export async function getOverview(path, params = {}, options = {}) {
+  const query = new URLSearchParams(params).toString();
+  const res = await fetch(`${API_URL}${path}${query ? `?${query}` : ""}`, { cache: "no-store", ...options });
+  if (!res.ok) throw new Error(await readError(res, "Failed to load overview"));
+  return res.json();
+}
