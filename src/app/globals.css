@@ -12,6 +12,21 @@
     --font-display: var(--font-bricolage), sans-serif;
   }
 
+  @custom-variant dark (&:where(.dark, .dark *));
+
+  .dark {
+    color-scheme: dark;
+    --color-cream: #17110d;
+    /* page background */
+    --color-crust: #f4e9d8;
+    /* text */
+    --color-white: #241a14;
+    /* cards */
+    --color-tomato: #ef6a50;
+    --color-basil: #7fb579;
+    --color-cheese: #f2b84b;
+  }
+
   html {
     scrollbar-gutter: stable;
   }

@@ -7,12 +7,12 @@ export const COLORS = {
     inactive: "#9a8f87",
     customer: "#f4b942",
     vendor: "#3f6b3a",
-    admin: "#3b2416",
+    admin: "#a89684",
 };
 
 // { pending: 2, accepted: 1 } -> [{ label: "pending", value: 2, color: ... }, ...]
 export const toChartData = (counts) =>
-    Object.entries(counts).map(([label, value]) => ({ label, value, color: COLORS[label] ?? "#3b2416" }));
+    Object.entries(counts).map(([label, value]) => ({ label, value, color: COLORS[label] ?? "#a89684" }));
 
 export function BarChartCard({ title, data }) {
     const max = Math.max(...data.map((d) => d.value), 1);
@@ -48,7 +48,7 @@ export function BarChartCard({ title, data }) {
 export function DonutChartCard({ title, data }) {
     const total = data.reduce((s, d) => s + d.value, 0);
 
-    // each slice: how long it is, and where it starts, as a percentage of the full circle
+    // each slice: its share of the circle, and where it starts, as percentages
     const slices = data
         .filter((d) => d.value > 0)
         .map((d, i, list) => {
@@ -63,8 +63,8 @@ export function DonutChartCard({ title, data }) {
                 <p className="mt-4 text-sm text-crust/60">No data yet.</p>
             ) : (
                 <div className="mt-4 flex flex-col items-center gap-6 sm:flex-row">
-                    <svg viewBox="0 0 42 42" className="h-40 w-40 shrink-0" role="img" aria-label={title}>
-                        <circle cx="21" cy="21" r="15.915" fill="none" stroke="rgba(59,36,22,0.1)" strokeWidth="6" />
+                    <svg viewBox="0 0 42 42" className="h-40 w-40 shrink-0 text-crust" role="img" aria-label={title}>
+                        <circle cx="21" cy="21" r="15.915" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="6" />
                         {slices.map((s) => (
                             <circle
                                 key={s.label}
@@ -78,7 +78,7 @@ export function DonutChartCard({ title, data }) {
                                 strokeDashoffset={25 - s.start}
                             />
                         ))}
-                        <text x="21" y="21" textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="800" fill="#3b2416">
+                        <text x="21" y="21" textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="800" fill="currentColor">
                             {total}
                         </text>
                     </svg>

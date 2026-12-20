@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import UserMenu from "./UserMenu";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
     { href: "/", label: "Home" },
@@ -66,6 +67,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="flex items-center justify-end gap-2 text-sm font-semibold">
+                    <ThemeToggle />
                     {isPending ? (
                         <div className="h-10 w-10 animate-pulse rounded-full bg-crust/10" />
                     ) : user ? (

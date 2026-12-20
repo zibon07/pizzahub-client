@@ -6,6 +6,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Bricolage_Grotesque } from "next/font/google";
 import { Toaster } from "sonner";
+import ThemedToaster from "@/components/ThemedToaster";
+
+// runs before the page paints, so there's no flash of the wrong theme
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 
@@ -27,14 +31,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="bg-cream text-crust">
         <Navbar />
         {children}
         <Footer />
-        <Toaster richColors closeButton position="top-right" duration={2500} />
+        <ThemedToaster />
       </body>
     </html>
   );
