@@ -26,23 +26,58 @@ export async function getMenuItem(id) {
 // get all items for admin view, optionally filtered by status (pending, approved, rejected)
 
 export async function getAdminItems(status, options = {}) {
-  const query = status && status !== "all" ? `?status=${status}` : "";
-  const res = await fetch(`${API_URL}/admin/menu-items${query}`, { cache: "no-store", ...options });
-  if (!res.ok) throw new Error("Failed to load items");
-  return res.json();
+    const query = status && status !== "all" ? `?status=${status}` : "";
+    const res = await fetch(`${API_URL}/admin/menu-items${query}`, { cache: "no-store", ...options });
+    if (!res.ok) throw new Error("Failed to load items");
+    return res.json();
 }
 
 
 // Update the status of a menu item (pending, approved, rejected)
 
 export async function setItemStatus(id, status) {
-  const res = await fetch(`${API_URL}/menu-items/${id}/status`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ status }),
-  });
-  if (!res.ok) {
+    const res = await fetch(`${API_URL}/menu-items/${id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+    });
+    if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || "Failed to update item");
+    }
+}
+
+
+// Vendor functions
+
+// Get all menu items for a specific vendor
+
+async function readError(res, fallback) {
     const data = await res.json().catch(() => ({}));
-    throw new Error(data.message || "Failed to update item");
-  }
+    return data.message || fallback;
+}
+
+export async function getVendorItems(vendorId, options = {}) {
+    const res = await fetch(`${API_URL}/vendor/menu-items?vendorId=${encodeURIComponent(vendorId)}`, { cache: "no-store", ...options });
+    if (!res.ok) throw new Error(await readError(res, "Failed to load your items"));
+    return res.json();
+}
+
+// Update the availability of a menu item (active or inactive) for a specific vendor
+
+export async function setItemAvailability(id, vendorId, active) {
+    const res = await fetch(`${API_URL}/menu-items/${id}/availability`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vendorId, active }),
+    });
+    if (!res.ok) throw new Error(await readError(res, "Failed to update availability"));
+    return res.json();
+}
+
+// Delete a menu item for a specific vendor
+
+export async function deleteItem(id, vendorId) {
+    const res = await fetch(`${API_URL}/menu-items/${id}?vendorId=${encodeURIComponent(vendorId)}`, { method: "DELETE" });
+    if (!res.ok) throw new Error(await readError(res, "Failed to delete item"));
 }
