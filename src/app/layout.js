@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         {children}
         <Footer />
-        <Toaster richColors position="top-right" />
+        <Toaster richColors closeButton position="top-right" duration={2500} />
       </body>
     </html>
   );
