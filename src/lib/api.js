@@ -163,3 +163,24 @@ export async function setOrderStatus(id, vendorId, status) {
     if (!res.ok) throw new Error(await readError(res, "Failed to update order"));
     return res.json();
 }
+
+// Admin user management functions
+
+export async function getAdminUsers(params = {}, options = {}) {
+  const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value)).toString();
+  const res = await fetch(`${API_URL}/admin/users${query ? `?${query}` : ""}`, { cache: "no-store", ...options });
+  if (!res.ok) throw new Error(await readError(res, "Failed to load users"));
+  return res.json();
+}
+
+// Set the blocked status of a user (true or false) for admin management
+
+export async function setUserBlocked(id, blocked) {
+  const res = await fetch(`${API_URL}/admin/users/${id}/block`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ blocked }),
+  });
+  if (!res.ok) throw new Error(await readError(res, "Failed to update user"));
+  return res.json();
+}
