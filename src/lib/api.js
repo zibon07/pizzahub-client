@@ -118,10 +118,48 @@ export async function updateItem(id, payload) {
 // Create a new order
 
 export async function createOrder(payload) {
-  const res = await fetch(`${API_URL}/orders`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error(await readError(res, "Failed to place order"));
+    const res = await fetch(`${API_URL}/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(await readError(res, "Failed to place order"));
+}
+
+// Get all orders for a specific customer
+
+export async function getCustomerOrders(customerId, options = {}) {
+    const res = await fetch(`${API_URL}/customer/orders?customerId=${encodeURIComponent(customerId)}`, { cache: "no-store", ...options });
+    if (!res.ok) throw new Error(await readError(res, "Failed to load your orders"));
+    return res.json();
+}
+
+export async function cancelOrder(id, customerId) {
+    const res = await fetch(`${API_URL}/orders/${id}/cancel`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customerId }),
+    });
+    if (!res.ok) throw new Error(await readError(res, "Failed to cancel order"));
+}
+
+// Vendor order functions
+
+export async function getVendorOrders(vendorId, options = {}) {
+    const res = await fetch(`${API_URL}/vendor/orders?vendorId=${encodeURIComponent(vendorId)}`, { cache: "no-store", ...options });
+    if (!res.ok) throw new Error(await readError(res, "Failed to load orders"));
+    return res.json();
+}
+
+
+// Update the status of an order (pending, preparing, ready, completed, cancelled) for a specific vendor
+
+export async function setOrderStatus(id, vendorId, status) {
+    const res = await fetch(`${API_URL}/orders/${id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vendorId, status }),
+    });
+    if (!res.ok) throw new Error(await readError(res, "Failed to update order"));
+    return res.json();
 }
