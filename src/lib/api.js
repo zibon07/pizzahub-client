@@ -20,3 +20,29 @@ export async function getMenuItem(id) {
     if (!res.ok) throw new Error("Failed to load item");
     return res.json();
 }
+
+// Admin functions
+
+// get all items for admin view, optionally filtered by status (pending, approved, rejected)
+
+export async function getAdminItems(status, options = {}) {
+  const query = status && status !== "all" ? `?status=${status}` : "";
+  const res = await fetch(`${API_URL}/admin/menu-items${query}`, { cache: "no-store", ...options });
+  if (!res.ok) throw new Error("Failed to load items");
+  return res.json();
+}
+
+
+// Update the status of a menu item (pending, approved, rejected)
+
+export async function setItemStatus(id, status) {
+  const res = await fetch(`${API_URL}/menu-items/${id}/status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.message || "Failed to update item");
+  }
+}
