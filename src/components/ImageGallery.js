@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 
-
 export default function ImageGallery({ images, alt }) {
     const [active, setActive] = useState(0);
+
     if (images.length === 0) return <div className="aspect-[4/3] rounded-2xl bg-crust/10" />;
 
     return (
@@ -17,7 +17,7 @@ export default function ImageGallery({ images, alt }) {
                 <div className="mt-3 flex gap-3">
                     {images.map((src, i) => (
                         <button
-                            key={src}
+                            key={`${src}-${i}`}
                             onClick={() => setActive(i)}
                             aria-label={`Show image ${i + 1}`}
                             className={`relative h-16 w-20 overflow-hidden rounded-lg border-2 transition ${i === active ? "border-tomato" : "border-transparent opacity-70 hover:opacity-100"

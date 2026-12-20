@@ -112,3 +112,16 @@ export async function updateItem(id, payload) {
     });
     if (!res.ok) throw new Error(await readError(res, "Failed to update item"));
 }
+
+// Order functions
+
+// Create a new order
+
+export async function createOrder(payload) {
+  const res = await fetch(`${API_URL}/orders`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(await readError(res, "Failed to place order"));
+}

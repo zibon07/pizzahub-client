@@ -4,6 +4,7 @@ import ImageGallery from "@/components/ImageGallery";
 import { getMenuItem } from "@/lib/api";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
+import OrderPanel from "@/components/OrderPanel";
 
 export default async function ItemDetailsPage({ params }) {
   const { id } = await params;
@@ -44,9 +45,7 @@ export default async function ItemDetailsPage({ params }) {
           </dl>
 
           {role === "customer" ? (
-            <button className="mt-8 w-full rounded-full bg-tomato py-3 font-semibold text-cream shadow-lg transition hover:bg-crust">
-              Order Now
-            </button>
+            <OrderPanel itemId={item._id} customerId={session.user.id} />
           ) : (
             <p className="mt-8 rounded-xl bg-crust/5 p-4 text-sm text-crust/70">
               Only customers can place orders. You&apos;re signed in as a {role}.
