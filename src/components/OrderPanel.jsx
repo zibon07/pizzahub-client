@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { createOrder } from "@/lib/api";
+import { createOrder } from "@/lib/authed-api";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
 const label = "mb-1 block text-xs font-bold uppercase tracking-wider text-crust/60";
 const emptyForm = { deliveryDate: "", deliveryAddress: "", message: "" };
 
-export default function OrderPanel({ itemId, customerId }) {
+export default function OrderPanel({ itemId }) {
     const [open, setOpen] = useState(false);
     const [form, setForm] = useState(emptyForm);
     const [saving, setSaving] = useState(false);
@@ -24,7 +24,7 @@ export default function OrderPanel({ itemId, customerId }) {
 
         setSaving(true);
         try {
-            await createOrder({ itemId, customerId, ...form });
+            await createOrder({ itemId, ...form });
             toast.success("Order placed! The restaurant will review it.");
             setForm(emptyForm);
             setOpen(false);

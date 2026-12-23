@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { getAdminUsers, setUserBlocked } from "@/lib/api";
+import { getAdminUsers, setUserBlocked } from "@/lib/authed-api";
 import { formatRequested } from "@/lib/format";
 
 const ROLE_TABS = ["all", "customer", "vendor", "admin"];

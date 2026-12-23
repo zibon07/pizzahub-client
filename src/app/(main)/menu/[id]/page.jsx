@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ImageGallery from "@/components/ImageGallery";
-import { getMenuItem } from "@/lib/api";
-import { redirect } from "next/navigation";
-import { getSession } from "@/lib/session";
 import OrderPanel from "@/components/OrderPanel";
+import { getMenuItem } from "@/lib/api";
+import { getSession } from "@/lib/session";
 
 export default async function ItemDetailsPage({ params }) {
   const { id } = await params;
@@ -16,6 +15,7 @@ export default async function ItemDetailsPage({ params }) {
 
   const item = await getMenuItem(id);
   if (!item) notFound();
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
       <Link href="/menu" className="text-sm font-semibold text-tomato hover:underline">
@@ -45,7 +45,7 @@ export default async function ItemDetailsPage({ params }) {
           </dl>
 
           {role === "customer" ? (
-            <OrderPanel itemId={item._id} customerId={session.user.id} />
+            <OrderPanel itemId={item._id} />
           ) : (
             <p className="mt-8 rounded-xl bg-crust/5 p-4 text-sm text-crust/70">
               Only customers can place orders. You&apos;re signed in as a {role}.

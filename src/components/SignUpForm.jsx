@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import AuthShell from "./AuthShell";
-import { authClient } from "@/lib/auth-client";
 import PasswordInput from "./PasswordInput";
+import { authClient } from "@/lib/auth-client";
+import { resetToken } from "@/lib/authed-api";
 import { uploadImage } from "@/lib/imgbb";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
@@ -15,12 +16,12 @@ const roles = [
     { value: "vendor", title: "Vendor", text: "I own a restaurant" },
 ];
 
-// TODO: you write this (min 6 chars, one uppercase, one lowercase)
+// returns an error message, or null when the password is valid
 function validatePassword(password) {
     if (password.length < 6) return "Password must be at least 6 characters long";
     if (!/[A-Z]/.test(password)) return "Password must contain at least one uppercase letter";
     if (!/[a-z]/.test(password)) return "Password must contain at least one lowercase letter";
-    return null; // return an error message string, or null if valid
+    return null;
 }
 
 export default function SignUpForm() {
@@ -63,18 +64,21 @@ export default function SignUpForm() {
                 email: form.email,
                 password: form.password,
                 image: imageUrl,
-                role: form.role
+                role: form.role,
             });
             if (error) return toast.error(error.message);
 
+            resetToken();
             toast.success("Account created!");
             router.push("/");
+            router.refresh();
         } catch (err) {
             toast.error(err.message || "Something went wrong");
         } finally {
             setLoading(false);
         }
     };
+
     const handleGoogle = async () => {
         const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/" });
         if (error) toast.error(error.message || "Google sign up failed");

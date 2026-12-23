@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import AuthShell from "./AuthShell";
 import PasswordInput from "./PasswordInput";
 import { authClient } from "@/lib/auth-client";
-import { useSearchParams } from "next/navigation";
+import { resetToken } from "@/lib/authed-api";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
 // only allow paths inside our own site
@@ -26,10 +26,12 @@ export default function SignInForm() {
     const { error } = await authClient.signIn.email({ email, password });
     setLoading(false);
 
-    if (error) { toast.error(error.message); }
+    if (error) return toast.error(error.message);
 
+    resetToken();
     toast.success("Welcome back!");
-    router.push(next)
+    router.push(next);
+    router.refresh();
   };
 
   const handleGoogle = async () => {

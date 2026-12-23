@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { deleteItem, getVendorItems, setItemAvailability } from "@/lib/api";
+import { deleteItem, getVendorItems, setItemAvailability } from "@/lib/authed-api";
 import ItemImage from "./ItemImage";
 
 const badge = {
@@ -18,7 +18,7 @@ const hint = {
     inactive: "Hidden from the public menu",
 };
 
-export default function MyMenuItems({ user }) {
+export default function MyMenuItems() {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -28,7 +28,7 @@ export default function MyMenuItems({ user }) {
     useEffect(() => {
         const controller = new AbortController();
 
-        getVendorItems(user.id, { signal: controller.signal })
+        getVendorItems({ signal: controller.signal })
             .then(setItems)
             .catch((err) => {
                 if (err.name !== "AbortError") setError("Couldn't load your items.");
@@ -38,13 +38,13 @@ export default function MyMenuItems({ user }) {
             });
 
         return () => controller.abort();
-    }, [user.id]);
+    }, []);
 
     const toggle = async (item) => {
         const makeActive = item.status === "inactive";
         setBusyId(item._id);
         try {
-            const { status } = await setItemAvailability(item._id, user.id, makeActive);
+            const { status } = await setItemAvailability(item._id, makeActive);
             setItems((prev) => prev.map((i) => (i._id === item._id ? { ...i, status } : i)));
             toast.success(makeActive ? "Item is available again" : "Item hidden from the menu");
         } catch (err) {
@@ -57,7 +57,7 @@ export default function MyMenuItems({ user }) {
     const remove = async (item) => {
         setBusyId(item._id);
         try {
-            await deleteItem(item._id, user.id);
+            await deleteItem(item._id);
             setItems((prev) => prev.filter((i) => i._id !== item._id));
             toast.success(`${item.itemName} deleted`);
         } catch (err) {

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { resetToken } from "@/lib/authed-api";
 
 export default function BlockedActions() {
     const router = useRouter();
@@ -15,6 +16,7 @@ export default function BlockedActions() {
         try {
             const { error } = await authClient.signOut();
             if (error) return toast.error(error.message || "Couldn't log out");
+            resetToken();
             router.push("/");
             router.refresh();
         } catch {

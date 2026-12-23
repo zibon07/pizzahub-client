@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { getVendorOrders, setOrderStatus } from "@/lib/api";
+import { getVendorOrders, setOrderStatus } from "@/lib/authed-api";
 import { formatDeliveryDate, formatRequested } from "@/lib/format";
 import ItemImage from "./ItemImage";
 
@@ -14,7 +14,7 @@ const badge = {
     cancelled: "bg-crust/10 text-crust/70",
 };
 
-export default function VendorOrders({ user }) {
+export default function VendorOrders() {
     const [orders, setOrders] = useState([]);
     const [tab, setTab] = useState("pending");
     const [loading, setLoading] = useState(true);
@@ -25,7 +25,7 @@ export default function VendorOrders({ user }) {
     useEffect(() => {
         const controller = new AbortController();
 
-        getVendorOrders(user.id, { signal: controller.signal })
+        getVendorOrders({ signal: controller.signal })
             .then(setOrders)
             .catch((err) => {
                 if (err.name !== "AbortError") setError("Couldn't load your orders.");
@@ -35,7 +35,7 @@ export default function VendorOrders({ user }) {
             });
 
         return () => controller.abort();
-    }, [user.id]);
+    }, []);
 
     const countFor = (t) => (t === "all" ? orders.length : orders.filter((o) => o.status === t).length);
     const visible = tab === "all" ? orders : orders.filter((o) => o.status === tab);
@@ -43,7 +43,7 @@ export default function VendorOrders({ user }) {
     const review = async (order, status) => {
         setBusyId(order._id);
         try {
-            await setOrderStatus(order._id, user.id, status);
+            await setOrderStatus(order._id, status);
             setOrders((prev) => prev.map((o) => (o._id === order._id ? { ...o, status } : o)));
             toast.success(`Order ${status}`);
         } catch (err) {

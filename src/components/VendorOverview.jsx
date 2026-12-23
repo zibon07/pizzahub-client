@@ -4,8 +4,8 @@ import { BarChartCard, DonutChartCard, toChartData } from "./Charts";
 import { OverviewError, OverviewSkeleton, StatCard } from "./OverviewParts";
 import { useOverview } from "@/lib/useOverview";
 
-export default function VendorOverview({ user }) {
-    const { data, loading, error } = useOverview("/vendor/overview", { vendorId: user.id });
+export default function VendorOverview() {
+    const { data, loading, error } = useOverview("/vendor/overview");
 
     if (loading) return <OverviewSkeleton />;
     if (error) return <OverviewError message={error} />;

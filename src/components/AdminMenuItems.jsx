@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { getAdminItems, setItemStatus } from "@/lib/api";
+import { getAdminItems, setItemStatus } from "@/lib/authed-api";
 import ItemImage from "./ItemImage";
 
 const TABS = ["pending", "approved", "rejected", "all"];
@@ -10,6 +10,7 @@ const badge = {
     pending: "bg-cheese/40 text-crust",
     approved: "bg-basil/15 text-basil",
     rejected: "bg-tomato/15 text-tomato",
+    inactive: "bg-crust/10 text-crust/70",
 };
 
 export default function AdminMenuItems() {
@@ -101,10 +102,13 @@ export default function AdminMenuItems() {
                                 <p className="text-sm text-crust/70">{item.category} · ৳{item.price}</p>
                                 <p className="text-sm text-crust/70">{item.vendorName} · {item.location}</p>
                                 <p className="mt-1 line-clamp-2 text-sm text-crust/60">{item.description}</p>
+                                {item.status === "inactive" && (
+                                    <p className="mt-1 text-xs font-semibold text-crust/50">Hidden by the vendor</p>
+                                )}
                             </div>
 
                             <div className="flex gap-2 sm:flex-col">
-                                {item.status !== "approved" && (
+                                {(item.status === "pending" || item.status === "rejected") && (
                                     <button
                                         disabled={busyId === item._id}
                                         onClick={() => review(item, "approved")}

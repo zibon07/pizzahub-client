@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient, useSession } from "@/lib/auth-client";
+import { resetToken } from "@/lib/authed-api";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -29,8 +30,7 @@ function Logo() {
 export default function Navbar() {
     const pathname = usePathname();
     const router = useRouter();
-    // const { data: session, isPending } = authClient.useSession();
-    const { data: session, isPending } = useSession()
+    const { data: session, isPending } = useSession();
     const user = session?.user;
     const navLinks = user
         ? [...links, { href: `/dashboard/${user.role ?? "customer"}`, label: "Dashboard" }]
@@ -41,8 +41,10 @@ export default function Navbar() {
 
     const handleLogout = async () => {
         await authClient.signOut();
+        resetToken();
         toast.success("Logged out");
         router.push("/");
+        router.refresh();
     };
 
     return (

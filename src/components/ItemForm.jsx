@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CATEGORY_NAMES } from "@/lib/categories";
-import { createItem, updateItem } from "@/lib/api";
+import { createItem, updateItem } from "@/lib/authed-api";
 import { uploadImage } from "@/lib/imgbb";
 
 const field = "w-full rounded-xl border border-crust/15 bg-cream px-4 py-3 text-sm outline-none focus:border-tomato";
@@ -14,7 +14,7 @@ const MAX_SIZE = 2 * 1024 * 1024;
 
 const emptyForm = { itemName: "", category: CATEGORY_NAMES[0], price: "", location: "", description: "" };
 
-export default function ItemForm({ user, item }) {
+export default function ItemForm({ item }) {
     const router = useRouter();
     const editing = Boolean(item);
 
@@ -88,14 +88,14 @@ export default function ItemForm({ user, item }) {
         try {
             const uploaded = await Promise.all(files.map(uploadImage));
             const images = [...existing, ...uploaded];
-            const payload = { ...form, price, images, vendorId: user.id }; // TODO: remove vendorId once the server reads it from a verified token
+            const payload = { ...form, price, images };
 
             if (editing) {
                 await updateItem(item._id, payload);
                 toast.success("Saved. The item is back in review.");
                 router.push("/dashboard/vendor/my-items");
             } else {
-                await createItem({ ...payload, vendorName: user.name });
+                await createItem(payload);
                 toast.success("Item submitted for approval");
                 resetForm();
             }
