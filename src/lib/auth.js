@@ -23,6 +23,8 @@ export const auth = betterAuth({
         additionalFields: {
             role: { type: ["customer", "vendor", "admin"], defaultValue: "customer" },
             isBlocked: { type: "boolean", required: false, defaultValue: false, input: false },
+            subscriptionPlan: { type: "string", required: false, defaultValue: "free", input: false },
+            subscriptionExpiresAt: { type: "date", required: false, input: false },
         },
     },
     databaseHooks: {
@@ -44,6 +46,8 @@ export const auth = betterAuth({
             definePayload: () => ({}), // identity only; Express reads role and block status from the database
         },
     })],
+
+
 
 
 });

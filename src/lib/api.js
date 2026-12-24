@@ -19,3 +19,10 @@ export async function getMenuItem(id) {
     if (!res.ok) throw new Error("Failed to load item");
     return res.json();
 }
+
+
+export async function getFeaturedItems() {
+    const res = await fetch(`${API_URL}/featured-items`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Failed to load featured items");
+    return res.json();
+}

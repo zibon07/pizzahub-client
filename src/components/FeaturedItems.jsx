@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getMenuItems } from "@/lib/api";
+import { getFeaturedItems } from "@/lib/api";
 import MenuCard from "./MenuCard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
@@ -9,7 +9,7 @@ export default async function FeaturedItems() {
     let failed = false;
 
     try {
-        items = (await getMenuItems()).slice(0, 6);
+        items = (await getFeaturedItems()).slice(0, 6);
     } catch {
         failed = true;
     }

@@ -86,3 +86,11 @@ export const setUserBlocked = (id, blocked) =>
 
 // dashboard overviews
 export const getAuthedOverview = (path, options = {}) => request(path, options, "Failed to load overview");
+
+
+
+// subscription
+export const getSubscription = () => request("/vendor/subscription", {}, "Failed to load your plan");
+export const startCheckout = () => request("/billing/checkout", { method: "POST" }, "Couldn't start checkout");
+export const cancelSubscription = () => request("/billing/cancel", { method: "POST" }, "Couldn't cancel");
+export const getTransactions = (options = {}) => request("/admin/transactions", options, "Failed to load transactions");
