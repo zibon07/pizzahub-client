@@ -36,6 +36,9 @@ export default function UserMenu({ user, onLogout }) {
                         <p className="truncate text-sm font-bold">{user.name}</p>
                         <p className="truncate text-xs text-crust/60">{user.email}</p>
                         <span className="mt-2 inline-block rounded-full bg-basil/10 px-2 py-0.5 text-xs font-bold capitalize text-basil">{role}</span>
+                        {user.subscriptionPlan === "premium" && (
+                            <span className="ml-2 mt-2 inline-block rounded-full bg-cheese px-2 py-0.5 text-xs font-bold text-crust">★ Premium</span>
+                        )}
                     </div>
                     <Link onClick={() => setOpen(false)} href={`/dashboard/${role}`} className="mt-1 block rounded-lg px-3 py-2 text-sm font-medium hover:bg-tomato/10">Dashboard</Link>
                     <Link onClick={() => setOpen(false)} href="/dashboard/profile" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-tomato/10">Profile Settings</Link>

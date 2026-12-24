@@ -29,6 +29,9 @@ export default async function ItemDetailsPage({ params }) {
           <span className="rounded-full bg-basil/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-basil">
             {item.category}
           </span>
+          {item.isPremium && (
+            <span className="ml-2 rounded-full bg-cheese px-3 py-1 text-xs font-bold text-crust">★ Premium</span>
+          )}
           <h1 className="mt-4 font-display text-4xl font-extrabold text-crust">{item.itemName}</h1>
           <p className="mt-2 text-3xl font-extrabold text-tomato">৳{item.price}</p>
           <p className="mt-5 leading-relaxed text-crust/80">{item.description}</p>
