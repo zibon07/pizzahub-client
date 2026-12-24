@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { deleteItem, getVendorItems, setItemAvailability } from "@/lib/authed-api";
+import ConfirmButton from "./ConfirmButton";
 import ItemImage from "./ItemImage";
 
 const badge = {
@@ -23,7 +25,6 @@ export default function MyMenuItems() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [busyId, setBusyId] = useState(null);
-    const [confirmId, setConfirmId] = useState(null);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -64,7 +65,6 @@ export default function MyMenuItems() {
             toast.error(err.message);
         } finally {
             setBusyId(null);
-            setConfirmId(null);
         }
     };
 
@@ -86,9 +86,9 @@ export default function MyMenuItems() {
         return (
             <div className="mt-6 rounded-2xl border border-crust/10 bg-white p-10 text-center">
                 <p className="font-display text-xl font-bold text-crust">You haven&apos;t added any items yet</p>
-                <Link href="/dashboard/vendor/add-item" className="mt-4 inline-block rounded-full bg-tomato px-6 py-2 text-sm font-semibold text-cream transition hover:bg-crust">
-                    Add your first item
-                </Link>
+                <Button asChild className="mt-4 rounded-full">
+                    <Link href="/dashboard/vendor/add-item">Add your first item</Link>
+                </Button>
             </div>
         );
     }
@@ -112,44 +112,23 @@ export default function MyMenuItems() {
                     </div>
 
                     <div className="flex flex-wrap gap-2 sm:flex-col">
-                        <Link
-                            href={`/dashboard/vendor/my-items/${item._id}/edit`}
-                            className="rounded-full bg-crust px-5 py-2 text-center text-sm font-semibold text-cream transition hover:bg-tomato"
-                        >
-                            Edit
-                        </Link>
+                        <Button asChild className="rounded-full">
+                            <Link href={`/dashboard/vendor/my-items/${item._id}/edit`}>Edit</Link>
+                        </Button>
 
                         {(item.status === "approved" || item.status === "inactive") && (
-                            <button
-                                disabled={busyId === item._id}
-                                onClick={() => toggle(item)}
-                                className="rounded-full border border-crust/20 px-5 py-2 text-sm font-semibold transition hover:border-tomato hover:text-tomato disabled:opacity-50"
-                            >
+                            <Button variant="outline" disabled={busyId === item._id} onClick={() => toggle(item)} className="rounded-full">
                                 {item.status === "approved" ? "Make unavailable" : "Make available"}
-                            </button>
+                            </Button>
                         )}
 
-                        {confirmId === item._id ? (
-                            <div className="flex gap-2">
-                                <button
-                                    disabled={busyId === item._id}
-                                    onClick={() => remove(item)}
-                                    className="rounded-full bg-tomato px-4 py-2 text-sm font-semibold text-cream disabled:opacity-50"
-                                >
-                                    Yes, delete
-                                </button>
-                                <button onClick={() => setConfirmId(null)} className="rounded-full border border-crust/20 px-4 py-2 text-sm font-semibold">
-                                    Cancel
-                                </button>
-                            </div>
-                        ) : (
-                            <button
-                                onClick={() => setConfirmId(item._id)}
-                                className="rounded-full border border-tomato px-5 py-2 text-sm font-semibold text-tomato transition hover:bg-tomato/10"
-                            >
-                                Delete
-                            </button>
-                        )}
+                        <ConfirmButton
+                            label="Delete"
+                            title={`Delete ${item.itemName}?`}
+                            description="This removes the item for good."
+                            disabled={busyId === item._id}
+                            onConfirm={() => remove(item)}
+                        />
                     </div>
                 </li>
             ))}

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { cancelOrder, getCustomerOrders } from "@/lib/authed-api";
 import { formatDeliveryDate, formatRequested } from "@/lib/format";
+import ConfirmButton from "./ConfirmButton";
 import ItemImage from "./ItemImage";
 import OrderTimeline from "./OrderTimeline";
 
@@ -20,7 +22,6 @@ export default function MyOrders() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [busyId, setBusyId] = useState(null);
-    const [confirmId, setConfirmId] = useState(null);
     const [openId, setOpenId] = useState(null);
 
     useEffect(() => {
@@ -50,7 +51,6 @@ export default function MyOrders() {
             toast.error(err.message);
         } finally {
             setBusyId(null);
-            setConfirmId(null);
         }
     };
 
@@ -72,9 +72,9 @@ export default function MyOrders() {
         return (
             <div className="mt-6 rounded-2xl border border-crust/10 bg-white p-10 text-center">
                 <p className="font-display text-xl font-bold text-crust">No orders yet</p>
-                <Link href="/menu" className="mt-4 inline-block rounded-full bg-tomato px-6 py-2 text-sm font-semibold text-cream transition hover:bg-crust">
-                    Browse the menu
-                </Link>
+                <Button asChild className="mt-4 rounded-full">
+                    <Link href="/menu">Browse the menu</Link>
+                </Button>
             </div>
         );
     }
@@ -103,35 +103,19 @@ export default function MyOrders() {
                             </div>
 
                             <div className="flex flex-wrap gap-2 sm:flex-col">
-                                <button
-                                    onClick={() => setOpenId(open ? null : order._id)}
-                                    className="rounded-full border border-crust/20 px-5 py-2 text-sm font-semibold transition hover:border-tomato hover:text-tomato"
-                                >
+                                <Button variant="outline" className="rounded-full" onClick={() => setOpenId(open ? null : order._id)}>
                                     {open ? "Hide details" : "View details"}
-                                </button>
+                                </Button>
 
-                                {order.status === "pending" &&
-                                    (confirmId === order._id ? (
-                                        <div className="flex gap-2">
-                                            <button
-                                                disabled={busyId === order._id}
-                                                onClick={() => cancel(order)}
-                                                className="rounded-full bg-tomato px-4 py-2 text-sm font-semibold text-cream disabled:opacity-50"
-                                            >
-                                                Yes, cancel
-                                            </button>
-                                            <button onClick={() => setConfirmId(null)} className="rounded-full border border-crust/20 px-4 py-2 text-sm font-semibold">
-                                                Keep
-                                            </button>
-                                        </div>
-                                    ) : (
-                                        <button
-                                            onClick={() => setConfirmId(order._id)}
-                                            className="rounded-full border border-tomato px-5 py-2 text-sm font-semibold text-tomato transition hover:bg-tomato/10"
-                                        >
-                                            Cancel order
-                                        </button>
-                                    ))}
+                                {order.status === "pending" && (
+                                    <ConfirmButton
+                                        label="Cancel order"
+                                        title="Cancel this order?"
+                                        description="The restaurant will no longer prepare it."
+                                        disabled={busyId === order._id}
+                                        onConfirm={() => cancel(order)}
+                                    />
+                                )}
                             </div>
                         </div>
 

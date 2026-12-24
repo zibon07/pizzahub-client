@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { getAdminUsers, setUserBlocked } from "@/lib/authed-api";
 import { formatRequested } from "@/lib/format";
+import ConfirmButton from "./ConfirmButton";
 
 const ROLE_TABS = ["all", "customer", "vendor", "admin"];
 const roleBadge = {
@@ -19,7 +21,6 @@ export default function AdminUsers() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [busyId, setBusyId] = useState(null);
-    const [confirmId, setConfirmId] = useState(null);
     const [openId, setOpenId] = useState(null);
 
     // wait for typing to pause, then load the filtered list
@@ -56,7 +57,6 @@ export default function AdminUsers() {
             toast.error(err.message);
         } finally {
             setBusyId(null);
-            setConfirmId(null);
         }
     };
 
@@ -74,8 +74,9 @@ export default function AdminUsers() {
                         <button
                             key={t}
                             onClick={() => setRole(t)}
-                            className={`rounded-full border px-4 py-1.5 text-sm font-semibold capitalize transition ${role === t ? "border-crust bg-crust text-cream" : "border-crust/20 bg-white hover:border-tomato hover:text-tomato"
-                                }`}
+                            className={`rounded-full border px-4 py-1.5 text-sm font-semibold capitalize transition ${
+                                role === t ? "border-crust bg-crust text-cream" : "border-crust/20 bg-white hover:border-tomato hover:text-tomato"
+                            }`}
                         >
                             {t}
                         </button>
@@ -123,36 +124,20 @@ export default function AdminUsers() {
                                         </div>
 
                                         <div className="flex flex-wrap gap-2">
-                                            <button
-                                                onClick={() => setOpenId(open ? null : user._id)}
-                                                className="rounded-full border border-crust/20 px-4 py-2 text-sm font-semibold transition hover:border-tomato hover:text-tomato"
-                                            >
+                                            <Button variant="outline" className="rounded-full" onClick={() => setOpenId(open ? null : user._id)}>
                                                 {open ? "Hide" : "Details"}
-                                            </button>
+                                            </Button>
 
-                                            {userRole !== "admin" &&
-                                                (confirmId === user._id ? (
-                                                    <>
-                                                        <button
-                                                            disabled={busyId === user._id}
-                                                            onClick={() => toggleBlock(user)}
-                                                            className="rounded-full bg-tomato px-4 py-2 text-sm font-semibold text-cream disabled:opacity-50"
-                                                        >
-                                                            Yes, {user.isBlocked ? "unblock" : "block"}
-                                                        </button>
-                                                        <button onClick={() => setConfirmId(null)} className="rounded-full border border-crust/20 px-4 py-2 text-sm font-semibold">
-                                                            Back
-                                                        </button>
-                                                    </>
-                                                ) : (
-                                                    <button
-                                                        onClick={() => setConfirmId(user._id)}
-                                                        className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${user.isBlocked ? "border-basil text-basil hover:bg-basil/10" : "border-tomato text-tomato hover:bg-tomato/10"
-                                                            }`}
-                                                    >
-                                                        {user.isBlocked ? "Unblock" : "Block"}
-                                                    </button>
-                                                ))}
+                                            {userRole !== "admin" && (
+                                                <ConfirmButton
+                                                    label={user.isBlocked ? "Unblock" : "Block"}
+                                                    title={`${user.isBlocked ? "Unblock" : "Block"} ${user.name}?`}
+                                                    description={user.isBlocked ? "They can use protected features again." : "They lose access to protected features."}
+                                                    className={user.isBlocked ? "border-basil text-basil hover:text-basil" : ""}
+                                                    disabled={busyId === user._id}
+                                                    onConfirm={() => toggleBlock(user)}
+                                                />
+                                            )}
                                         </div>
                                     </div>
 

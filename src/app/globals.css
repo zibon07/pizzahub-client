@@ -1,4 +1,5 @@
   @import "tailwindcss";
+  @import "tw-animate-css";
 
   @theme {
     --color-cream: #fff8ec;
@@ -10,6 +11,23 @@
 
   @theme inline {
     --font-display: var(--font-bricolage), sans-serif;
+  }
+
+  @theme inline {
+    --color-background: var(--color-cream);
+    --color-foreground: var(--color-crust);
+    --color-popover: var(--color-white);
+    --color-popover-foreground: var(--color-crust);
+    --color-primary: var(--color-tomato);
+    --color-primary-foreground: var(--color-cream);
+    --color-muted: color-mix(in oklab, var(--color-crust) 8%, transparent);
+    --color-muted-foreground: color-mix(in oklab, var(--color-crust) 65%, transparent);
+    --color-accent: color-mix(in oklab, var(--color-tomato) 12%, transparent);
+    --color-accent-foreground: var(--color-crust);
+    --color-destructive: var(--color-tomato);
+    --color-border: color-mix(in oklab, var(--color-crust) 15%, transparent);
+    --color-input: color-mix(in oklab, var(--color-crust) 20%, transparent);
+    --color-ring: var(--color-tomato);
   }
 
   @custom-variant dark (&:where(.dark, .dark *));
