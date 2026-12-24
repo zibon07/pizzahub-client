@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PizzaHub (Client)
 
-## Getting Started
+PizzaHub is a pizza ordering and delivery platform. Customers browse local pizza menus and place orders, vendors manage their menu and incoming orders, and admins review items, users and subscription payments.
 
-First, run the development server:
+## Links
+
+- Live site: `ADD_LIVE_CLIENT_URL`
+- Client repository: `ADD_CLIENT_REPO_URL`
+- Server repository: `ADD_SERVER_REPO_URL`
+
+## Features
+
+**Everyone**
+- Browse approved menu items, search by name, filter by category and location, sort by price
+- Email/password and Google sign in (Better Auth)
+- Dark and light mode, responsive layout
+
+**Customer**
+- Order an item with delivery date, address and message
+- View orders with a status timeline, cancel pending orders
+- Overview with order statistics
+
+**Vendor**
+- Add, edit, delete and hide menu items (images uploaded to ImgBB)
+- Accept or reject pending orders
+- Free plan: up to 3 active or pending items. Premium (Stripe subscription): unlimited items, Premium badge and featured placement
+
+**Admin**
+- Approve or reject menu items
+- Search users, filter by role, block and unblock
+- Read-only subscription transactions and platform statistics
+
+## Tech stack
+
+Next.js (App Router, JavaScript), Tailwind CSS, ShadCN UI
+
+Packages: `next`, `react`, `better-auth`, `mongodb`, `motion`, `sonner`, `stripe`, `server-only`, `react-icons`, `lucide-react`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css`
+
+## Run locally
+
+Requirements: Node.js 20.9+, a MongoDB database, and the [server](ADD_SERVER_REPO_URL) running on port 5000.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone ADD_CLIENT_REPO_URL
+cd pizzahub-client
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_API_URL
+NEXT_PUBLIC_IMGBB_KEY
+MONGODB_URI
+BETTER_AUTH_SECRET
+BETTER_AUTH_URL
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+STRIPE_SECRET_KEY
+STRIPE_PRICE_ID
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Challenge notes
 
-## Learn More
+**Advanced search and sorting.** The menu page sends the filters to the API, with a 400ms debounce and cancellation of outdated requests:
 
-To learn more about Next.js, take a look at the following resources:
+`GET /menu-items?search=&category=&location=&sort=price-asc|price-desc`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**JWT verification.** Better Auth issues a 15 minute token that holds only the user id. The client sends it as `Authorization: Bearer <token>`. Details are in the server README.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing payments
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Stripe runs in test mode. Card `4242 4242 4242 4242`, any future date, any CVC.
