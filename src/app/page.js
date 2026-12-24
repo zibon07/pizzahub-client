@@ -1,16 +1,17 @@
-import Categories from "@/components/Categories";
 import Hero from "@/components/Hero";
+import FeaturedItems from "@/components/FeaturedItems";
+import Categories from "@/components/Categories";
 import HowItWorks from "@/components/HowItWorks";
 import WhyChoose from "@/components/WhyChoose";
-import Image from "next/image";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div>
-      <Hero></Hero>
+    <>
+      <Hero />
+      <FeaturedItems />
       <Categories />
+      <HowItWorks />
       <WhyChoose />
-      <HowItWorks></HowItWorks>
-    </div>
+    </>
   );
 }
