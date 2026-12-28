@@ -4,9 +4,9 @@ PizzaHub is a pizza ordering and delivery platform. Customers browse local pizza
 
 ## Links
 
-- Live site: `ADD_LIVE_CLIENT_URL`
-- Client repository: `ADD_CLIENT_REPO_URL`
-- Server repository: `ADD_SERVER_REPO_URL`
+- Live site: `https://pizzahub-client-mauve-iota.vercel.app/`
+- Client repository: `https://github.com/zibon07/pizzahub-client`
+- Server repository: `https://github.com/zibon07/pizzahub-server`
 
 ## Features
 
